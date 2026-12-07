@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technology B — Project 2</title>
-<meta name="description" content="Technology B, Project 2: Next Stop, HELL and ARE YOU HUMAN?">
+<title>Technology B — Yiling Yang</title>
+<meta name="description" content="Technology B by Yiling Yang: GAN LARP, Next Stop HELL, ARE YOU HUMAN?">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#111;color:#f2f1ea;font:12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em}
@@ -24,22 +24,23 @@ iframe{flex:1;width:100%;border:0;background:#fff;display:block}
 </head>
 <body>
 <nav aria-label="Projects">
-  <div class="brand">TECHNOLOGY B / P2</div>
+  <div class="brand">TECHNOLOGY B / YILING YANG</div>
   <div class="tabs">
-    <a href="#hell" data-src="next-stop-hell/index.html"><span>01</span>NEXT STOP, HELL</a>
-    <a href="#human" data-src="are-you-human/index.html"><span>02</span>ARE YOU HUMAN?</a>
+    <a href="#leyao" data-src="gan-larp/index.html"><span>P1</span>GAN LARP — LEYAO</a>
+    <a href="#hell" data-src="next-stop-hell/index.html"><span>P2</span>NEXT STOP, HELL</a>
+    <a href="#human" data-src="are-you-human/index.html"><span>P2</span>ARE YOU HUMAN?</a>
   </div>
 </nav>
 <iframe id="view" title="Project page"></iframe>
 <script>
 const links=[...document.querySelectorAll('.tabs a')],frame=document.getElementById('view');
 function show(){
-  const hash=location.hash||'#hell';
+  const hash=location.hash||'#leyao';
   const link=links.find(a=>a.getAttribute('href')===hash)||links[0];
   links.forEach(a=>a.removeAttribute('aria-current'));
   link.setAttribute('aria-current','page');
   if(frame.getAttribute('src')!==link.dataset.src)frame.src=link.dataset.src;
-  document.title=link.textContent.replace(/^\d+/,'')+' — Technology B';
+  document.title=link.textContent.replace(/^P\d/,'')+' — Technology B';
 }
 addEventListener('hashchange',show);show();
 </script>
