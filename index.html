@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technology B — Project 2</title>
+<meta name="description" content="Technology B, Project 2: Next Stop, HELL and ARE YOU HUMAN?">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;color:#f2f1ea;font:12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em}
+body{display:flex;flex-direction:column}
+nav{display:flex;align-items:stretch;height:44px;border-bottom:1px solid #333;flex:none}
+.brand{display:flex;align-items:center;padding:0 18px;color:#8b8a82;border-right:1px solid #333;white-space:nowrap}
+.tabs{display:flex;flex:1}
+.tabs a{display:flex;align-items:center;gap:10px;padding:0 22px;color:#f2f1ea;text-decoration:none;border-right:1px solid #333;white-space:nowrap}
+.tabs a span{color:#8b8a82}
+.tabs a:hover{background:#222}
+.tabs a[aria-current="page"]{background:#f2f1ea;color:#111}
+.tabs a[aria-current="page"] span{color:#ee402d}
+.tabs a:focus-visible{outline:2px solid #ee402d;outline-offset:-4px}
+iframe{flex:1;width:100%;border:0;background:#fff;display:block}
+@media(max-width:640px){.brand{display:none}.tabs a{flex:1;justify-content:center;padding:0 8px;font-size:11px}}
+</style>
+</head>
+<body>
+<nav aria-label="Projects">
+  <div class="brand">TECHNOLOGY B / P2</div>
+  <div class="tabs">
+    <a href="#hell" data-src="next-stop-hell/index.html"><span>01</span>NEXT STOP, HELL</a>
+    <a href="#human" data-src="are-you-human/index.html"><span>02</span>ARE YOU HUMAN?</a>
+  </div>
+</nav>
+<iframe id="view" title="Project page"></iframe>
+<script>
+const links=[...document.querySelectorAll('.tabs a')],frame=document.getElementById('view');
+function show(){
+  const hash=location.hash||'#hell';
+  const link=links.find(a=>a.getAttribute('href')===hash)||links[0];
+  links.forEach(a=>a.removeAttribute('aria-current'));
+  link.setAttribute('aria-current','page');
+  if(frame.getAttribute('src')!==link.dataset.src)frame.src=link.dataset.src;
+  document.title=link.textContent.replace(/^\d+/,'')+' — Technology B';
+}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
